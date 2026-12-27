@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="48" viewBox="0 0 280 48" role="img" aria-label="CONTA">
+  <rect width="280" height="48" fill="#f4f4ef"/>
+  <rect x="4" y="6" width="34" height="6" fill="#111111"/>
+  <rect x="4" y="16" width="22" height="6" fill="#111111"/>
+  <rect x="4" y="26" width="22" height="6" fill="#111111"/>
+  <rect x="4" y="36" width="34" height="6" fill="#111111"/>
+  <rect x="30" y="16" width="8" height="6" fill="#0033cc"/>
+  <rect x="30" y="26" width="8" height="6" fill="#0033cc"/>
+  <g fill="#111111">
+    <rect x="52" y="12" width="22" height="4"/>
+    <rect x="52" y="12" width="4" height="24"/>
+    <rect x="52" y="32" width="22" height="4"/>
+    <rect x="80" y="12" width="22" height="4"/>
+    <rect x="80" y="32" width="22" height="4"/>
+    <rect x="80" y="12" width="4" height="24"/>
+    <rect x="98" y="12" width="4" height="24"/>
+    <rect x="108" y="12" width="4" height="24"/>
+    <rect x="126" y="12" width="4" height="24"/>
+    <rect x="112" y="16" width="4" height="4"/>
+    <rect x="116" y="20" width="4" height="4"/>
+    <rect x="120" y="24" width="4" height="4"/>
+    <rect x="122" y="28" width="4" height="4"/>
+    <rect x="136" y="12" width="22" height="4"/>
+    <rect x="145" y="12" width="4" height="24"/>
+    <rect x="164" y="12" width="22" height="4"/>
+    <rect x="164" y="12" width="4" height="24"/>
+    <rect x="182" y="12" width="4" height="24"/>
+    <rect x="164" y="22" width="22" height="4"/>
+  </g>
+</svg>

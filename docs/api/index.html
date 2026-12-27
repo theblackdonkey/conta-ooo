@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conta API · conta.ooo</title>
+  <meta name="description" content="Conta Inc. is a Delaware corporation. we build products that bring web2 users to web3 without extra steps.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <meta property="og:title" content="conta.ooo">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <p class="status">CONTA INC. // DELAWARE // WEB2 -&gt; WEB3</p>
+      <a class="wordmark" href="/"><img src="/media/conta-logo-dark.svg" width="220" height="38" alt="CONTA"></a>
+      <nav class="site" aria-label="site">
+    <a href="/">[home]</a>
+    <a href="/team/">[team]</a>
+    <strong>[docs]</strong>
+    <a href="/hire/">[hire]</a>
+    <a href="/press/">[press]</a>
+    <a href="/security/">[security]</a>
+    <a href="/writing/">[writing]</a>
+    <a href="/legal/">[legal]</a>
+      </nav>
+    </header>
+    <hr>
+    <main>
+
+      <h1>Conta API</h1>
+      <p class="note">example v1 reference. this layout is ready for production endpoints and schemas. paths, fields, and sample payloads below are labeled as examples.</p>
+
+      <nav class="toc" aria-label="contents">
+        <strong>contents</strong>
+        <ol>
+          <li><a href="#overview">overview</a></li>
+          <li><a href="#auth">authentication</a></li>
+          <li><a href="#accounts">accounts</a></li>
+          <li><a href="#transfers">transfers</a></li>
+          <li><a href="#webhooks">webhooks</a></li>
+          <li><a href="#errors">error codes</a></li>
+          <li><a href="#limits">rate limits</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="overview">overview</h2>
+      <p>the Conta API is programmatic access to Conta infrastructure. base URL for this example:</p>
+      <pre><code>https://api.conta.ooo/v1</code></pre>
+      <p class="placeholder">[base URL pending: replace the example host when production is published]</p>
+      <p>requests and responses use JSON over HTTP. timestamps in examples use ISO 8601.</p>
+
+      <h2 id="auth">authentication</h2>
+      <p>example: send an API key in the <code>Authorization</code> header.</p>
+      <pre><code>Authorization: Bearer EXAMPLE_KEY
+Content-Type: application/json</code></pre>
+      <p class="placeholder">[key issuance, rotation, and scopes pending]</p>
+
+      <h2 id="accounts">accounts</h2>
+      <p>example endpoint:</p>
+      <pre><code>GET /v1/accounts/{account_id}</code></pre>
+      <p>example request:</p>
+      <pre><code>GET /v1/accounts/acc_example HTTP/1.1
+Host: api.conta.ooo
+Authorization: Bearer EXAMPLE_KEY</code></pre>
+      <p>example response:</p>
+      <pre><code>{
+  "id": "acc_example",
+  "currency": "BRL",
+  "status": "active"
+}</code></pre>
+      <p class="placeholder">[production account schema pending]</p>
+
+      <h2 id="transfers">transfers</h2>
+      <p>example endpoint:</p>
+      <pre><code>POST /v1/transfers</code></pre>
+      <p>example request body:</p>
+      <pre><code>{
+  "account_id": "acc_example",
+  "amount": "10.00",
+  "currency": "BRL",
+  "destination": "example_destination"
+}</code></pre>
+      <p>example response:</p>
+      <pre><code>{
+  "id": "tr_example",
+  "status": "pending"
+}</code></pre>
+      <p class="placeholder">[production transfer schema pending]</p>
+
+      <h2 id="webhooks">webhooks</h2>
+      <p>example: Conta posts JSON to a URL you register.</p>
+      <pre><code>POST https://example.com/conta/webhook
+Content-Type: application/json
+
+{
+  "id": "evt_example",
+  "type": "transfer.updated",
+  "data": { "id": "tr_example", "status": "settled" }
+}</code></pre>
+      <p class="placeholder">[signing secret, retry policy, and event list pending]</p>
+
+      <h2 id="errors">error codes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>HTTP</th>
+            <th>code</th>
+            <th>meaning (example)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="HTTP">400</td>
+            <td data-label="code"><code>invalid_request</code></td>
+            <td data-label="meaning (example)">the request body failed validation</td>
+          </tr>
+          <tr>
+            <td data-label="HTTP">401</td>
+            <td data-label="code"><code>unauthorized</code></td>
+            <td data-label="meaning (example)">the API key is missing or rejected</td>
+          </tr>
+          <tr>
+            <td data-label="HTTP">404</td>
+            <td data-label="code"><code>not_found</code></td>
+            <td data-label="meaning (example)">the resource id is unknown</td>
+          </tr>
+          <tr>
+            <td data-label="HTTP">429</td>
+            <td data-label="code"><code>rate_limited</code></td>
+            <td data-label="meaning (example)">the key exceeded its quota</td>
+          </tr>
+          <tr>
+            <td data-label="HTTP">500</td>
+            <td data-label="code"><code>internal_error</code></td>
+            <td data-label="meaning (example)">Conta failed to complete the request</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="placeholder">[production error catalog pending]</p>
+
+      <h2 id="limits">rate limits</h2>
+      <p>example headers:</p>
+      <pre><code>X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 59
+X-RateLimit-Reset: 1766793600</code></pre>
+      <p class="placeholder">[production limits pending]</p>
+
+    </main>
+    <hr>
+    <footer class="site">
+      <div class="badges" aria-label="site badges">
+        <span class="badge">SELF-CUSTODY</span>
+        <span class="badge">NO LINKEDIN</span>
+        <span class="badge">DELAWARE INC.</span>
+        <span class="badge">HTML / ZERO BLOAT</span>
+      </div>
+      <div><a href="mailto:contact@conta.ooo">contact@conta.ooo</a> · <a href="mailto:team@conta.ooo">team@conta.ooo</a> · <a href="mailto:security@conta.ooo">security@conta.ooo</a></div>
+      <div>© Conta Inc. (Delaware) · last updated 2026-12-27</div>
+    </footer>
+  </div>
+  
+</body>
+</html>
